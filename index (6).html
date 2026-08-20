@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#160812">
+<title>Quiz da Eduarda</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+ font-family:Arial,Helvetica,sans-serif;color:#fff;
+ background:radial-gradient(circle at top,#661541 0,#2a0b1d 38%,#10070d 100%);
+}
+.card{
+ width:min(100%,440px);padding:28px 22px;border-radius:26px;
+ background:rgba(29,10,22,.96);border:1px solid rgba(255,105,180,.25);
+ box-shadow:0 25px 70px rgba(0,0,0,.55);
+}
+.brand{text-align:center;font-weight:900;letter-spacing:1.8px;color:#ff69ad;font-size:13px}
+.progress{height:7px;background:#482039;border-radius:10px;overflow:hidden;margin:18px 0 28px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d91,#ff77b8);transition:.3s}
+h1{font-size:29px;line-height:1.08;margin:0 0 12px;text-align:center}
+p{font-size:16px;line-height:1.5;color:#e8c9d9;text-align:center;margin:0}
+.answers{display:grid;gap:12px;margin-top:25px}
+button,.cta{
+ border:0;border-radius:15px;padding:16px 14px;font-size:16px;font-weight:800;
+ cursor:pointer;width:100%;transition:.18s;text-decoration:none;display:block;
+}
+button{background:#fff;color:#311225}
+button:hover{transform:translateY(-1px);background:#ffe1ef}
+.cta{
+ margin-top:25px;text-align:center;color:#fff;
+ background:linear-gradient(90deg,#ff2f88,#ef1471);
+ box-shadow:0 10px 30px rgba(255,47,136,.25)
+}
+.note{font-size:12px;color:#a98094;text-align:center;margin-top:16px}
+.badge{
+ display:table;margin:0 auto 17px;padding:7px 12px;border-radius:999px;
+ background:#43142e;color:#ff8ec2;font-size:12px;font-weight:800
+}
+</style>
+</head>
+<body>
+<main class="card">
+ <div class="brand">EDUARDA • QUIZ</div>
+ <div class="progress"><span id="progress"></span></div>
+ <section id="screen"></section>
+</main>
+
+<script>
+const questions=[
+ {t:"Ei… posso te fazer umas perguntas? 👀",s:"É rapidinho. No final tenho uma surpresa pra você.",a:["Bora 😏","Quero ver 👀","Começar 🔥"]},
+ {t:"O que mais chama sua atenção?",s:"Escolhe uma opção…",a:["Fotos exclusivas 📸","Vídeos 🎥","Uma chamada comigo 📲","Quero ver tudo 👀"]},
+ {t:"Qual é mais a sua vibe?",s:"Sem pensar demais 😏",a:["Mais tranquila 😇","Provocante 😏","Mais ousada 🔥","Prefiro surpresa 🤫"]},
+ {t:"Se eu separasse algo exclusivo pra você…",s:"O que você faria?",a:["Abriria na hora 👀","Guardaria pra ver depois 😏","Ficaria curioso 🔥","Quero receber ❤️"]},
+ {t:"Última pergunta… 👀",s:"Quer conhecer minha área reservada?",a:["Quero 😍","Com certeza 🔥","Deixa eu ver 👀","Me mostra 😏"]}
+];
+
+let current=0;
+const screen=document.getElementById("screen");
+const progress=document.getElementById("progress");
+
+function render(){
+ progress.style.width=((current/questions.length)*100)+"%";
+ if(current>=questions.length){
+   progress.style.width="100%";
+   screen.innerHTML=`
+    <div class="badge">QUIZ CONCLUÍDO ✓</div>
+    <h1>Tenho uma surpresa pra você 🔓</h1>
+    <p>Você chegou até o final. Agora pode conhecer minha página reservada e ver o que está disponível por lá 👀❤️</p>
+    <a class="cta" href="https://beacons.ai/eduarda_silva_/page2" target="_blank" rel="noopener">QUERO VER AGORA 🔥</a>
+    <div class="note">Ao tocar no botão, você será direcionado para a página da Eduarda.</div>`;
+   return;
+ }
+ const q=questions[current];
+ screen.innerHTML=`<h1>${q.t}</h1><p>${q.s}</p><div class="answers">${
+   q.a.map(x=>`<button type="button">${x}</button>`).join("")
+ }</div>`;
+ [...screen.querySelectorAll("button")].forEach(b=>b.addEventListener("click",()=>{current++;render()}));
+}
+render();
+</script>
+</body>
+</html>
